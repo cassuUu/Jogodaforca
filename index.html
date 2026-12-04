@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101326">
+  <title>Jogo da Forca | UNAMA</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="container">
+    <section id="menu" class="tela tela-menu">
+      <header class="topo">
+        <div class="marca">🎯 DESAFIO DE PALAVRAS</div>
+        <button id="som-menu" class="botao botao-secundario botao-som" type="button" aria-pressed="true">🔊 Som ligado</button>
+      </header>
+
+      <div class="cartao principal">
+        <div class="icone-principal">🪢</div>
+        <p class="etiqueta">UM CLÁSSICO DE RACIOCÍNIO</p>
+        <h1>JOGO DA <span>FORCA</span></h1>
+        <p class="descricao">Descubra a palavra secreta, escolha as letras com atenção e tente vencer antes que suas tentativas acabem!</p>
+
+        <div class="placar" aria-label="Seu placar">
+          <div><strong id="menu-pontos">0</strong><span>Pontos</span></div>
+          <div><strong id="menu-vitorias">0</strong><span>Vitórias</span></div>
+          <div><strong id="menu-derrotas">0</strong><span>Derrotas</span></div>
+          <div><strong id="menu-recorde">0</strong><span>Recorde</span></div>
+        </div>
+
+        <div class="configuracoes">
+          <label for="categoria">Categoria</label>
+          <select id="categoria">
+            <option value="Todas">Todas as categorias</option>
+            <option>Tecnologia</option>
+            <option>Programação</option>
+            <option>Informática</option>
+            <option>Jogos</option>
+            <option>Conhecimentos gerais</option>
+            <option>Animais</option>
+            <option>Frutas</option>
+            <option>Países</option>
+            <option>Profissões</option>
+          </select>
+
+          <label for="dificuldade">Dificuldade</label>
+          <select id="dificuldade">
+            <option value="facil">Fácil · 10 tentativas · x1</option>
+            <option value="medio">Médio · 8 tentativas · x2</option>
+            <option value="dificil">Difícil · 6 tentativas · x3</option>
+          </select>
+        </div>
+
+        <button id="iniciar" class="botao botao-principal" type="button">🚀 INICIAR JOGO</button>
+        <button id="abrir-regras-menu" class="botao botao-secundario" type="button">📖 REGRAS DO JOGO</button>
+        <button id="zerar" class="botao botao-texto" type="button">♻️ Zerar placar salvo</button>
+      </div>
+
+      <footer class="rodape">
+        <p><strong>Disciplina:</strong> Front-End · <strong>Professor:</strong> Augusto Baia</p>
+        <p><strong>Aluno:</strong> Cássio Portela Freitas Lopes · <strong>Matrícula:</strong> 04213799</p>
+        <p>ADS · UNAMA</p>
+      </footer>
+    </section>
+
+    <section id="jogo" class="tela tela-jogo escondido">
+      <header class="topo topo-jogo">
+        <button id="voltar-menu" class="botao botao-secundario" type="button">← Menu</button>
+        <div class="marca">🎯 JOGO DA FORCA</div>
+        <div class="acoes-topo">
+          <button id="abrir-regras-jogo" class="botao botao-secundario" type="button">📖 Regras</button>
+          <button id="som-jogo" class="botao botao-secundario botao-som" type="button" aria-pressed="true">🔊</button>
+        </div>
+      </header>
+
+      <div class="painel-jogo">
+        <section class="cartao area-forca">
+          <div class="info-partida">
+            <span id="tema" class="tema">TEMA: FRUTAS</span>
+            <span id="nivel-atual" class="nivel">FÁCIL</span>
+          </div>
+          <svg id="desenho-forca" class="forca" viewBox="0 0 260 250" role="img" aria-label="Desenho da forca">
+            <line class="estrutura" x1="35" y1="225" x2="225" y2="225"/>
+            <line class="estrutura" x1="75" y1="225" x2="75" y2="25"/>
+            <line class="estrutura" x1="75" y1="25" x2="175" y2="25"/>
+            <line class="estrutura" x1="175" y1="25" x2="175" y2="55"/>
+            <line class="estrutura" x1="75" y1="65" x2="115" y2="25"/>
+            <circle class="parte" data-parte="1" cx="175" cy="78" r="23"/>
+            <line class="parte" data-parte="2" x1="175" y1="101" x2="175" y2="160"/>
+            <line class="parte" data-parte="3" x1="175" y1="115" x2="145" y2="140"/>
+            <line class="parte" data-parte="4" x1="175" y1="115" x2="205" y2="140"/>
+            <line class="parte" data-parte="5" x1="175" y1="160" x2="148" y2="195"/>
+            <line class="parte" data-parte="6" x1="175" y1="160" x2="202" y2="195"/>
+            <line class="parte extra" data-parte="7" x1="166" y1="70" x2="171" y2="75"/>
+            <line class="parte extra" data-parte="8" x1="184" y1="70" x2="179" y2="75"/>
+            <path class="parte extra" data-parte="9" d="M166 88 Q175 80 184 88"/>
+            <line class="parte extra" data-parte="10" x1="175" y1="160" x2="175" y2="175"/>
+          </svg>
+          <div class="tentativas">
+            <span>Tentativas restantes</span>
+            <strong id="restantes">10</strong>
+          </div>
+          <div class="barra-vida"><div id="barra-vida-preenchida"></div></div>
+        </section>
+
+        <section class="cartao area-letras">
+          <div class="palavra" id="palavra" aria-label="Palavra secreta"></div>
+          <p id="mensagem" class="mensagem" aria-live="polite">Escolha uma letra para começar!</p>
+
+          <div class="teclado-titulo">
+            <span>⌨️ ESCOLHA UMA LETRA</span>
+            <small>Use também o teclado do computador</small>
+          </div>
+          <div id="teclado" class="teclado" aria-label="Teclado virtual"></div>
+
+          <div class="letras-erradas">
+            <span>Letras erradas:</span>
+            <strong id="erros-lista">Nenhuma</strong>
+          </div>
+          <div class="rodape-partida">
+            <span id="pontos-partida">⭐ 0 pontos</span>
+            <span id="dica-nivel">Multiplicador x1</span>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div id="modal-regras" class="modal escondido" role="dialog" aria-modal="true" aria-labelledby="titulo-regras">
+    <div class="modal-conteudo">
+      <button class="fechar-modal" data-fechar-regras type="button" aria-label="Fechar">×</button>
+      <p class="etiqueta">📚 COMO JOGAR</p>
+      <h2 id="titulo-regras">Regras do Jogo</h2>
+      <ol>
+        <li>O jogo sorteia uma palavra secreta e mostra o tema dela. Cada traço representa uma letra.</li>
+        <li>Escolha uma letra por vez, pelo teclado da tela ou pelo teclado do computador.</li>
+        <li>Se a letra existir na palavra, ela aparece em todas as posições onde estiver.</li>
+        <li>Se não existir, é um erro e uma parte do desenho da forca é feita.</li>
+        <li>Não é permitido repetir uma letra já escolhida.</li>
+        <li>Você vence se descobrir a palavra antes de o desenho terminar.</li>
+        <li>Você perde se as tentativas acabarem, e a palavra certa será mostrada.</li>
+        <li>As tentativas dependem do nível: Fácil 10, Médio 8 e Difícil 6.</li>
+        <li>Acentos e cedilha não precisam ser digitados: A vale para A, Á, Ã e Â; C vale para Ç.</li>
+        <li>Cada vitória dá pontos, e o recorde fica salvo no navegador.</li>
+      </ol>
+      <button id="entendi" class="botao botao-principal" type="button">ENTENDI</button>
+    </div>
+  </div>
+
+  <div id="modal-fim" class="modal escondido" role="dialog" aria-modal="true" aria-labelledby="titulo-fim">
+    <div class="modal-conteudo modal-fim-conteudo">
+      <div id="icone-fim" class="icone-fim">🏆</div>
+      <p class="etiqueta">FIM DE JOGO</p>
+      <h2 id="titulo-fim">Você venceu!</h2>
+      <p id="texto-fim" class="texto-fim"></p>
+      <div id="ganho-fim" class="ganho-fim"></div>
+      <div class="botoes-fim">
+        <button id="jogar-novamente" class="botao botao-principal" type="button">🔄 JOGAR NOVAMENTE</button>
+        <button id="fim-menu" class="botao botao-secundario" type="button">VOLTAR AO MENU</button>
+      </div>
+    </div>
+  </div>
+  <div id="aviso" class="aviso" role="status" aria-live="polite"></div>
+</body>
+</html>
